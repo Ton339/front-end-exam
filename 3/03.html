@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Real-time Card Mirroring & Image Preview</title>
+    <link rel="stylesheet" href="03.css">
+</head>
+<body>
+
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <h1>ระบบสร้างการ์ดสะท้อนข้อมูลแบบ Real-time</h1>
+            <p>กรอกข้อมูลและเลือกไฟล์รูปภาพจากเครื่องเพื่อดูผลลัพธ์ในการ์ดพรีวิวทันที</p>
+        </header>
+
+        <!-- Main Layout: Form (Left) & Preview Card (Right) -->
+        <main class="main-content">
+            <!-- Left: Form Controls -->
+            <section class="form-section">
+                <div class="card form-card">
+                    <div class="card-header">
+                        <h2>📝 กรอกข้อมูลการ์ด (Form Input)</h2>
+                    </div>
+
+                    <!-- Image Input Section (File Upload & Presets) -->
+                    <div class="form-group">
+                        <label>รูปภาพของการ์ด (Card Image):</label>
+                        
+                        <!-- 1. อัปโหลดจากไฟล์ในเครื่อง -->
+                        <div class="file-upload-box">
+                            <label for="fileInput" class="btn-file-label">
+                                📂 เลือกไฟล์รูปภาพจากเครื่อง (Upload File)
+                            </label>
+                            <input type="file" id="fileInput" accept="image/*" class="file-hidden">
+                            <span id="fileNameDisplay" class="file-status-text">ยังไม่ได้เลือกไฟล์</span>
+                        </div>
+
+                        <!-- 2. ปุ่มเลือกรูปตัวอย่างด่วน -->
+                        <small class="form-hint">หรือคลิกเลือกตัวอย่างด่วน: </small>
+                        <div class="preset-buttons">
+                            <button type="button" class="btn-chip" data-img="cat">🐱 Cat</button>
+                            <button type="button" class="btn-chip" data-img="nature">🌲 Nature</button>
+                            <button type="button" class="btn-chip" data-img="developer">💻 Developer</button>
+                            <button type="button" class="btn-chip" data-img="coffee">☕ Coffee</button>
+                            <button type="button" class="btn-chip" data-img="city">🏙️ City</button>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="nameInput">ชื่อการ์ด / ชื่อบุคคล (Title / Name):</label>
+                        <input type="text" id="nameInput" class="form-control" placeholder="เช่น ก้องเกียรติ วิจิตร หรือ Wonder Card">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="roleInput">ตำแหน่ง / บทบาท (Role / Subtitle):</label>
+                        <input type="text" id="roleInput" class="form-control" placeholder="เช่น Front-End Engineer & UI Designer">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="tagInput">ป้ายกำกับ (Tag / Badge):</label>
+                        <input type="text" id="tagInput" class="form-control" placeholder="เช่น FEATURED, PRO, CREATOR">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="descInput">คำอธิบายการ์ด (Description / Bio):</label>
+                        <textarea id="descInput" class="form-control" rows="3" 
+                                  placeholder="พิมพ์ข้อความบรรยายที่นี่ ข้อความจะแสดงผลบนการ์ดแบบตัวต่อตัวทันที..."></textarea>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="button" id="btnReset" class="btn btn-secondary">ล้างข้อมูล (Reset)</button>
+                        <button type="button" id="btnSample" class="btn btn-primary">เติมข้อมูลตัวอย่าง (Sample Data)</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Right: Real-time Live Preview Card -->
+            <section class="preview-section">
+                <div class="preview-wrapper">
+                    <div class="preview-title">
+                        <h2>👁️ พรีวิวการ์ดแบบ Real-time (Live Preview Card)</h2>
+                    </div>
+
+                    <!-- Target Card -->
+                    <article id="previewCard" class="display-card">
+                        <div class="card-image-wrapper">
+                            <img id="cardImage" src="" alt="Card Image Preview">
+                            <span id="cardTag" class="card-badge">PREVIEW</span>
+                            <div class="image-overlay-info">
+                                <span class="image-label">ชื่อรูป:</span>
+                                <span id="cardImageName" class="image-name-val">ยังไม่ได้เลือกรูปภาพ</span>
+                            </div>
+                        </div>
+
+                        <div class="card-body">
+                            <h3 id="cardName" class="card-title">ชื่อการ์ดจะปรากฏที่นี่</h3>
+                            <p id="cardRole" class="card-subtitle">ตำแหน่งหรือข้อย่อย</p>
+                            <p id="cardDesc" class="card-description">
+                                ข้อความคำอธิบายที่คุณพิมพ์ในช่องซ้ายมือ จะถูกส่งต่อมายังตำแหน่งนี้แบบ Real-time ทันทีด้วย Event 'input' ของ JavaScript
+                            </p>
+                        </div>
+
+                        <div class="card-footer">
+                            <div class="card-meta">
+                                <span class="status-dot"></span> Real-time Synced
+                            </div>
+                            <button type="button" class="btn-like" id="btnLike">❤️ <span>0</span></button>
+                        </div>
+                    </article>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="03.js"></script>
+</body>
+</html>

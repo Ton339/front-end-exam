@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="th">
+
+<head>
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body style="margin: 24px">
+    <div style="display: flex; gap: 24px">
+        <div class="card">
+            <form id="registerForm">
+                <h2>ฟอร์มลงทะเบียน</h2>
+
+                <!-- 1. ชื่อทีม -->
+                <label for="teamName">ชื่อทีม</label></br>
+                <input type="text" id="teamName" placeholder="3 - 30 ตัวอักษร" /></br>
+                <span id="errorTeamName" class="is-invalid">กรุณากรอกชื่อทีม 3-30 ตัวอักษร</span></br>
+
+                <!-- 2. รหัสนักศึกษา -->
+                <label for="studentId">รหัสนักศึกษา (หัวหน้า)</label></br>
+                <input type="text" id="studentId" placeholder="ตัวเลข 10 หลัก" maxlength="10" /></br>
+                <span id="errorStudentId" class="is-invalid">รหัสนักศึกษาต้องเป็นตัวเลข 10 หลัก</span></br>
+
+                <!-- 3. อีเมล -->
+                <label for="contactEmail">อีเมลติดต่อ</label></br>
+                <input type="email" id="contactEmail" placeholder="เช่น user@example.com" /></br>
+                <span id="errorContactEmail" class="is-invalid">รูปแบบอีเมลไม่ถูกต้อง</span></br>
+
+                <!-- 4. GitHub URL -->
+                <label for="githubUrl">GitHub Repository URL</label></br>
+                <input type="url" id="githubUrl" placeholder="https://github.com/..." /></br>
+                <span id="errorGithubUrl" class="is-invalid">URL ต้องขึ้นต้นด้วย https://</span></br>
+
+                <!-- 5. จำนวนสมาชิก -->
+                <label for="teamSize">จำนวนสมาชิกในทีม</label></br>
+                <input type="number" id="teamSize" placeholder="2 - 5 คน" min="1" max="10" /></br>
+                <span id="errorTeamSize" class="is-invalid">จำนวนสมาชิกต้องอยู่ระหว่าง 2 - 5 คน</span></br>
+
+                <!-- 6. Track -->
+                <label for="trackSelect">หมวดหมู่การแข่งขัน (Track)</label></br>
+                <select id="trackSelect">
+                    <option value="">-- กรุณาเลือก Track --</option>
+                    <option value="AI & Data Science">AI & Data Science</option>
+                    <option value="Web & Mobile App">Web & Mobile App</option>
+                    <option value="IoT & Hardware">IoT & Hardware</option>
+                </select></br>
+                <span id="errorTrackSelect" class="is-invalid">กรุณาเลือกหมวดหมู่การแข่งขัน</span></br>
+
+                <!-- 7. ไฟล์ Proposal -->
+                <label for="proposalFile">ไฟล์ Proposal/Pitch Deck</label></br>
+                <input type="file" id="proposalFile" accept=".pdf,image/*" /></br>
+                <span id="errorProposalFile" class="is-invalid">กรุณาเลือกไฟล์ Proposal</span></br>
+
+                <!-- 8. ข้อตกลง -->
+                <input type="checkbox" id="agreeCheck" />
+                <label for="agreeCheck">ยินยอมตามกติกา</label></br>
+                <span id="errorAgreeCheck" class="is-invalid">กรุณายอมรับกติกาการแข่งขัน</span></br>
+
+                <button type="submit" id="btnSubmit">ปุ่มส่งฟอร์ม</button>
+                <button type="reset" id="btnReset">ปุ่มล้างข้อมูล</button>
+            </form>
+        </div>
+
+        <div class="card">
+            <h2>การ์ดพรีวิวบัตรประจำทีม</h2>
+            <div id="previewTeamName">ชื่อทีม : </div>
+            <div id="previewStudentId">รหัสนักศึกษา (หัวหน้า) : </div>
+            <div id="previewContactEmail">อีเมลติดต่อ : </div>
+            <div id="previewGithubUrl">GitHub Repository URL : </div>
+            <div id="previewTeamSize">จำนวนสมาชิกในทีม : </div>
+            <div id="previewTrackSelect">หมวดหมู่การแข่งขัน (Track) : </div>
+            <div id="previewProposalFile">ไฟล์ Proposal/Pitch Deck : </div>
+            <div id="previewAgreeCheck">ยินยอมตามกติกา : ยังไม่ยินยอม ❌</div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

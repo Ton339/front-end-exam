@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Math Calculator Form (+ - * /)</title>
+    <link rel="stylesheet" href="04.css">
+</head>
+<body>
+
+    <div class="calculator-container">
+        <!-- Card Wrapper -->
+        <main class="calc-card">
+            <!-- Header -->
+            <header class="calc-header">
+                <div class="header-icon">🧮</div>
+                <h1>ฟอร์มคำนวณตัวเลข (+ - × ÷)</h1>
+                <p>ระบบคำนวณทางคณิตศาสตร์พื้นฐานด้วย Vanilla JavaScript</p>
+            </header>
+
+            <!-- Error Banner -->
+            <div id="errorMessage" class="error-banner" style="display: none;"></div>
+
+            <!-- Input Fields -->
+            <form id="calcForm" onsubmit="return false;">
+                <div class="input-grid">
+                    <div class="form-group">
+                        <label for="num1">ตัวเลขที่ 1 (Number 1):</label>
+                        <input type="number" id="num1" class="form-control" step="any" placeholder="เช่น 25 หรือ 10.5" autofocus>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="num2">ตัวเลขที่ 2 (Number 2):</label>
+                        <input type="number" id="num2" class="form-control" step="any" placeholder="เช่น 5 หรือ 2.5">
+                    </div>
+                </div>
+
+                <!-- Operator Buttons (Method 1: Direct Operator Click) -->
+                <div class="operations-wrapper">
+                    <label class="section-label">เลือกเครื่องหมายเพื่อคำนวณทันที:</label>
+                    <div class="operator-buttons">
+                        <button type="button" id="btnAdd" class="btn-op btn-add" data-op="+" title="บวก (Add)">
+                            <span class="symbol">+</span>
+                            <span class="label">บวก</span>
+                        </button>
+                        <button type="button" id="btnSub" class="btn-op btn-sub" data-op="-" title="ลบ (Subtract)">
+                            <span class="symbol">−</span>
+                            <span class="label">ลบ</span>
+                        </button>
+                        <button type="button" id="btnMul" class="btn-op btn-mul" data-op="*" title="คูณ (Multiply)">
+                            <span class="symbol">×</span>
+                            <span class="label">คูณ</span>
+                        </button>
+                        <button type="button" id="btnDiv" class="btn-op btn-div" data-op="/" title="หาร (Divide)">
+                            <span class="symbol">÷</span>
+                            <span class="label">หาร</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Dropdown Method (Method 2: Select & Calculate) -->
+                <div class="dropdown-calc-row">
+                    <label for="operatorSelect">หรือเลือกจาก Dropdown:</label>
+                    <div class="dropdown-calc-group">
+                        <select id="operatorSelect" class="form-control select-op">
+                            <option value="+">+ (บวก - Addition)</option>
+                            <option value="-">− (ลบ - Subtraction)</option>
+                            <option value="*">× (คูณ - Multiplication)</option>
+                            <option value="/">÷ (หาร - Division)</option>
+                        </select>
+                        <button type="button" id="btnCalculate" class="btn btn-calc">คำนวณ (Calculate)</button>
+                    </div>
+                </div>
+            </form>
+
+            <!-- Result Display Box -->
+            <section class="result-section">
+                <div class="result-card">
+                    <span class="result-badge">RESULT</span>
+                    <div id="equationDisplay" class="equation-text">พร้อมคำนวณ...</div>
+                    <div id="resultDisplay" class="result-value">0</div>
+                </div>
+            </section>
+
+            <!-- Reset Button -->
+            <div class="actions-row">
+                <button type="button" id="btnClear" class="btn btn-clear">🔄 ล้างข้อมูล (Clear All)</button>
+            </div>
+
+            <!-- Calculation History -->
+            <section class="history-section">
+                <div class="history-header">
+                    <h3>📜 ประวัติการคำนวณล่าสุด (History)</h3>
+                    <button type="button" id="btnClearHistory" class="btn-text">ล้างประวัติ</button>
+                </div>
+                <ul id="historyList" class="history-list">
+                    <li class="history-empty">ยังไม่มีประวัติการคำนวณ</li>
+                </ul>
+            </section>
+        </main>
+    </div>
+
+    <script src="04.js"></script>
+</body>
+</html>

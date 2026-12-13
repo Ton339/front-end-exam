@@ -1,0 +1,25 @@
+.card {
+  border: 1px solid black;
+  /* หนา 1px, เส้นทึบ (solid), สีดำ */
+  padding: 15px;
+  background-color: antiquewhite;
+  width: 100%;
+}
+
+.is-valid {
+  color: #10b981;
+}
+
+span {
+  display: none;
+}
+
+.is-invalid {
+  color: #ef4444;
+}
+
+
+.error-msg {
+  font-size: 12px;
+  color: #ef4444;
+}

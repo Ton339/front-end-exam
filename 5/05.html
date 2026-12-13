@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ระบบตรวจสอบฟอร์มลงทะเบียนแบบครบวงจร (Form Validation)</title>
+    <link rel="stylesheet" href="05.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="app-wrapper">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="badge-title">LAB EXERCISE 05</div>
+            <h1>ระบบตรวจสอบฟอร์มลงทะเบียนแบบครบวงจร</h1>
+            <p>Comprehensive Form Validation with Real-time Feedback & Regex Patterns</p>
+        </header>
+
+        <!-- Main Content: Form & Live Validation Status Card -->
+        <main class="main-layout">
+            <!-- Left: Form Container -->
+            <section class="form-container">
+                <div class="card form-card">
+                    <div class="card-header">
+                        <h2>📝 ฟอร์มลงทะเบียนสมาชิกใหม่ (Registration Form)</h2>
+                        <span class="required-note">* จำเป็นต้องกรอกทุกช่อง</span>
+                    </div>
+
+                    <form id="regForm" novalidate autocomplete="off">
+                        <!-- 1. ชื่อ-นามสกุล -->
+                        <div class="form-group" id="groupFullName">
+                            <label for="fullName">
+                                <span class="label-text">ชื่อ-นามสกุล (Full Name)</span>
+                                <span class="req-star">*</span>
+                            </label>
+                            <div class="input-wrapper">
+                                <input type="text" id="fullName" class="form-control" 
+                                       placeholder="เช่น ก้องเกียรติ วิจิตรศิลป์" autocomplete="off">
+                                <span class="status-icon"></span>
+                            </div>
+                            <span id="errorFullName" class="error-msg"></span>
+                        </div>
+
+                        <!-- 2. อีเมล -->
+                        <div class="form-group" id="groupEmail">
+                            <label for="email">
+                                <span class="label-text">อีเมล (Email Address)</span>
+                                <span class="req-star">*</span>
+                            </label>
+                            <div class="input-wrapper">
+                                <input type="email" id="email" class="form-control" 
+                                       placeholder="เช่น kongkiat@example.com" autocomplete="off">
+                                <span class="status-icon"></span>
+                            </div>
+                            <span id="errorEmail" class="error-msg"></span>
+                        </div>
+
+                        <!-- 3. รหัสผ่าน -->
+                        <div class="form-group" id="groupPassword">
+                            <label for="password">
+                                <span class="label-text">รหัสผ่าน (Password)</span>
+                                <span class="req-star">*</span>
+                            </label>
+                            <div class="input-wrapper">
+                                <input type="password" id="password" class="form-control" 
+                                       placeholder="อย่างน้อย 8 ตัวอักษร มีตัวอักษรและตัวเลข">
+                                <button type="button" id="togglePassword" class="btn-toggle-pass" title="ดูรหัสผ่าน">👁️</button>
+                                <span class="status-icon"></span>
+                            </div>
+                            <!-- แถบวัดความแข็งแกร่งของรหัสผ่าน -->
+                            <div class="pass-strength-container">
+                                <div class="pass-strength-bar">
+                                    <div id="passStrengthIndicator" class="pass-strength-fill"></div>
+                                </div>
+                                <span id="passStrengthText" class="pass-strength-label">ระดับความปลอดภัยรหัสผ่าน</span>
+                            </div>
+                            <span id="errorPassword" class="error-msg"></span>
+                        </div>
+
+                        <!-- 4. ยืนยันรหัสผ่าน -->
+                        <div class="form-group" id="groupConfirmPassword">
+                            <label for="confirmPassword">
+                                <span class="label-text">ยืนยันรหัสผ่าน (Confirm Password)</span>
+                                <span class="req-star">*</span>
+                            </label>
+                            <div class="input-wrapper">
+                                <input type="password" id="confirmPassword" class="form-control" 
+                                       placeholder="พิมพ์รหัสผ่านเดิมซ้ำอีกครั้ง">
+                                <button type="button" id="toggleConfirmPassword" class="btn-toggle-pass" title="ดูรหัสผ่าน">👁️</button>
+                                <span class="status-icon"></span>
+                            </div>
+                            <span id="errorConfirmPassword" class="error-msg"></span>
+                        </div>
+
+                        <!-- 2 คอลัมน์คู่: เบอร์โทร และ อายุ -->
+                        <div class="form-row">
+                            <!-- 5. เบอร์โทรศัพท์ -->
+                            <div class="form-group col-half" id="groupPhone">
+                                <label for="phone">
+                                    <span class="label-text">เบอร์โทรศัพท์ (Phone)</span>
+                                    <span class="req-star">*</span>
+                                </label>
+                                <div class="input-wrapper">
+                                    <input type="tel" id="phone" class="form-control" 
+                                           placeholder="เช่น 0812345678 (10 หลัก)" maxlength="10">
+                                    <span class="status-icon"></span>
+                                </div>
+                                <span id="errorPhone" class="error-msg"></span>
+                            </div>
+
+                            <!-- 6. อายุ -->
+                            <div class="form-group col-half" id="groupAge">
+                                <label for="age">
+                                    <span class="label-text">อายุ (Age)</span>
+                                    <span class="req-star">*</span>
+                                </label>
+                                <div class="input-wrapper">
+                                    <input type="number" id="age" class="form-control" 
+                                           placeholder="18 - 99 ปี" min="1" max="150">
+                                    <span class="status-icon"></span>
+                                </div>
+                                <span id="errorAge" class="error-msg"></span>
+                            </div>
+                        </div>
+
+                        <!-- 7. ยอมรับข้อตกลง -->
+                        <div class="form-group terms-group" id="groupTerms">
+                            <label class="checkbox-label" for="termsCheck">
+                                <input type="checkbox" id="termsCheck">
+                                <span class="custom-checkbox"></span>
+                                <span class="terms-text">
+                                    ข้าพเจ้ายอมรับ <a href="#terms" id="termsLink">เงื่อนไขและนโยบายความเป็นส่วนตัว</a> ของระบบ
+                                </span>
+                            </label>
+                            <span id="errorTerms" class="error-msg"></span>
+                        </div>
+
+                        <!-- Form Actions -->
+                        <div class="form-actions">
+                            <button type="submit" id="btnSubmit" class="btn btn-submit">
+                                🚀 ยืนยันการลงทะเบียน (Submit)
+                            </button>
+                            <button type="button" id="btnSample" class="btn btn-sample" title="เติมข้อมูลที่ถูกต้องทั้งหมดให้อัตโนมัติ">
+                                ⚡ เติมข้อมูลตัวอย่าง (Sample)
+                            </button>
+                            <button type="button" id="btnReset" class="btn btn-reset">
+                                🔄 ล้างข้อมูล (Reset)
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </section>
+
+            <!-- Right: Validation Summary & Live Overview Card -->
+            <section class="summary-container">
+                <div class="card summary-card">
+                    <div class="card-header">
+                        <h2>📊 สถานะการตรวจสอบ (Live Checklist)</h2>
+                        <span id="overallBadge" class="status-badge badge-pending">รอดำเนินการ (0/7)</span>
+                    </div>
+
+                    <ul class="checklist" id="validationChecklist">
+                        <li id="chkFullName" class="check-item pending">
+                            <span class="check-icon">⚪</span>
+                            <div class="check-info">
+                                <span class="check-title">ชื่อ-นามสกุล</span>
+                                <small class="check-hint">ไม่ว่าง และยาว 3 ตัวอักษรขึ้นไป</small>
+                            </div>
+                        </li>
+                        <li id="chkEmail" class="check-item pending">
+                            <span class="check-icon">⚪</span>
+                            <div class="check-info">
+                                <span class="check-title">อีเมล</span>
+                                <small class="check-hint">รูปแบบมาตรฐาน user@domain.com</small>
+                            </div>
+                        </li>
+                        <li id="chkPassword" class="check-item pending">
+                            <span class="check-icon">⚪</span>
+                            <div class="check-info">
+                                <span class="check-title">รหัสผ่าน</span>
+                                <small class="check-hint">8 ตัวขึ้นไป และมีทั้งตัวอักษร+ตัวเลข</small>
+                            </div>
+                        </li>
+                        <li id="chkConfirmPassword" class="check-item pending">
+                            <span class="check-icon">⚪</span>
+                            <div class="check-info">
+                                <span class="check-title">ยืนยันรหัสผ่าน</span>
+                                <small class="check-hint">ตรงกับรหัสผ่านด้านบน 100%</small>
+                            </div>
+                        </li>
+                        <li id="chkPhone" class="check-item pending">
+                            <span class="check-icon">⚪</span>
+                            <div class="check-info">
+                                <span class="check-title">เบอร์โทรศัพท์</span>
+                                <small class="check-hint">ตัวเลข 10 หลัก ขึ้นต้นด้วย 0</small>
+                            </div>
+                        </li>
+                        <li id="chkAge" class="check-item pending">
+                            <span class="check-icon">⚪</span>
+                            <div class="check-info">
+                                <span class="check-title">อายุ</span>
+                                <small class="check-hint">ตัวเลขระหว่าง 18 ถึง 99 ปี</small>
+                            </div>
+                        </li>
+                        <li id="chkTerms" class="check-item pending">
+                            <span class="check-icon">⚪</span>
+                            <div class="check-info">
+                                <span class="check-title">ข้อตกลงและเงื่อนไข</span>
+                                <small class="check-hint">ต้องติ๊กยอมรับเงื่อนไข</small>
+                            </div>
+                        </li>
+                    </ul>
+
+                    <div class="rule-box">
+                        <h4>💡 เทคนิคการทดสอบในแล็บ</h4>
+                        <p>พิมพ์ข้อมูลลงในแต่ละช่อง ระบบจะตรวจจับด้วย Event <code>input</code> และ <code>blur</code> แบบ Real-time ทันที</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Success Modal Popup -->
+        <div id="successModal" class="modal-overlay" style="display: none;">
+            <div class="modal-card">
+                <div class="modal-icon">🎉</div>
+                <h3>ลงทะเบียนสำเร็จครบถ้วน!</h3>
+                <p class="modal-sub">ข้อมูลทั้งหมดผ่านเกณฑ์การตรวจสอบความถูกต้อง 100%</p>
+                
+                <div class="modal-summary" id="modalSummaryContent">
+                    <!-- ข้อมูลสรุปจะแสดงตรงนี้ -->
+                </div>
+
+                <div class="modal-actions">
+                    <button type="button" id="btnCloseModal" class="btn btn-primary">ตกลง (ปิดหน้าต่าง)</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="05.js"></script>
+</body>
+</html>

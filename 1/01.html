@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Airline Ticket Booking</title>
+    <link rel="stylesheet" href="01.css">
+</head>
+<body>
+
+    <table class="main-table">
+        <thead>
+            <tr>
+                <th style="width: 38%;">Airline Ticket Booking</th>
+                <th style="width: 34%;">Flight Class Options</th>
+                <th style="width: 28%;">Passenger Information</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <!-- Column 1: Ticket Preview (table#card) -->
+                <td class="col-ticket">
+                    <table id="card">
+                        <tr>
+                            <td>
+                                <div id="ticketBanner" class="ticket-banner">AIRLINE TICKET</div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div id="ticketClassTitle" class="ticket-class-title">PREMIUM CLASS</div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="ticket-row">
+                                <strong>Ticket Number: </strong><span id="dispTicketNum" class="ticket-value"></span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="ticket-row">
+                                <strong>Title: </strong><span id="dispTitleName" class="ticket-value"><span id="dispTitle"></span><span id="dispName"></span></span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="ticket-row">
+                                <strong>Travel Date: </strong><span id="dispTravelDate" class="ticket-value">D/M/Y</span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="ticket-row">
+                                <strong>Address: </strong><span id="dispAddress" class="ticket-value"></span>
+                            </td>
+                        </tr>
+                        <tr id="ticketSpecialSection" class="ticket-special-section">
+                            <td>
+                                <div class="ticket-special-title">Special Requirements:</div>
+                                <div class="ticket-special-list">
+                                    <span id="dispReqWheelchair" class="special-item strike">- Wheelchair assistance</span>
+                                    <span id="dispReqMeal" class="special-item strike">- Special meal</span>
+                                    <span id="dispReqBaggage" class="special-item strike">- Extra baggage</span>
+                                </div>
+                            </td>
+                        </tr>
+                    </table>
+                </td>
+
+                <!-- Column 2: Flight Class Buttons (input.btnA, input.btnB, input.btnC, input.btnD) -->
+                <td class="col-options">
+                    <div class="options-container">
+                        <input type="button" class="btn-class btnA" id="btnA" value="Economy" data-class="Economy" data-title="ECONOMY CLASS" data-color="#7ec8e3">
+                        <input type="button" class="btn-class btnB" id="btnB" value="Business" data-class="Business" data-title="BUSINESS CLASS" data-color="#00ff66">
+                        <input type="button" class="btn-class btnC" id="btnC" value="First" data-class="First" data-title="FIRST CLASS" data-color="#ff7260">
+                        <input type="button" class="btn-class btnD active" id="btnD" value="Premium" data-class="Premium" data-title="PREMIUM CLASS" data-color="#cccccc">
+                    </div>
+                </td>
+
+                <!-- Column 3: Passenger Information Form -->
+                <td class="col-passenger">
+                    <div class="passenger-inner">
+                        <table class="form-table">
+                            <tr>
+                                <td class="label-col"><label for="CardNumber">Ticket Number</label></td>
+                                <td class="input-col"><input type="text" id="CardNumber" name="CardNumber" class="form-control"></td>
+                            </tr>
+                            <tr>
+                                <td class="label-col"><label for="prefix">Title</label></td>
+                                <td class="input-col">
+                                    <select id="prefix" name="prefix" class="form-control">
+                                        <option value="">Select</option>
+                                        <option value="Mr.">Mr.</option>
+                                        <option value="Mrs.">Mrs.</option>
+                                        <option value="Ms.">Ms.</option>
+                                        <option value="Miss">Miss</option>
+                                    </select>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="label-col"><label for="name">Passenger Name</label></td>
+                                <td class="input-col"><input type="text" id="name" name="name" class="form-control"></td>
+                            </tr>
+                            <tr>
+                                <td class="label-col"><label for="date">Travel Date</label></td>
+                                <td class="input-col"><input type="date" id="date" name="date" class="form-control"></td>
+                            </tr>
+                            <tr>
+                                <td class="label-col" style="vertical-align: top; padding-top: 8px;"><label for="address">Address</label></td>
+                                <td class="input-col"><textarea id="address" name="address" class="form-control" rows="2"></textarea></td>
+                            </tr>
+                        </table>
+
+                        <!-- Special Requirements Form (visible only when Premium) -->
+                        <hr id="formDivider" class="passenger-divider">
+
+                        <div id="formSpecialSection" class="special-req-container">
+                            <div class="special-req-title">Special Requirements:</div>
+                            <div class="checkbox-group">
+                                <label class="checkbox-label">
+                                    <input type="checkbox" name="ReasonsCheckbox" id="ReasonsCheckbox1" value="Wheelchair assistance"> Wheelchair assistance
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox" name="ReasonsCheckbox" id="ReasonsCheckbox2" value="Special meal"> Special meal
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox" name="ReasonsCheckbox" id="ReasonsCheckbox3" value="Extra baggage"> Extra baggage
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <script src="01.js"></script>
+</body>
+</html>
